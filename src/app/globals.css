@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mm-void: oklch(0.13 0.02 280);
+  --color-mm-fg: oklch(0.95 0.01 280);
+  --color-mm-muted: oklch(0.68 0.02 280);
+  --color-mm-faint: oklch(0.5 0.02 280);
+  --color-mm-accent: oklch(0.82 0.13 200);
+  --font-mm-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mm-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-mm-void);
+  color: var(--color-mm-fg);
+  font-family: var(--font-mm-sans);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes mm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mm-fade-up {
+  animation: mm-fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-fade-up {
+    animation: none;
+  }
+}
